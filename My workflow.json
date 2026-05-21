@@ -1,0 +1,589 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "91157642-a960-43e4-bacb-b5f703394683",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -496,
+        0
+      ],
+      "id": "1c8729e6-d1b2-48d3-80a1-e396e678e17d",
+      "name": "Webhook",
+      "webhookId": "91157642-a960-43e4-bacb-b5f703394683"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "365cdfda-503d-803c-a148-d4ba00ce0cda",
+          "mode": "list",
+          "cachedResultName": "PacientesAPI",
+          "cachedResultUrl": "https://www.notion.so/365cdfda503d803ca148d4ba00ce0cda"
+        },
+        "title": "={{ $json.body.Nombres }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Apellidos|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.Apellidos }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cedula|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.cedula }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cie10asociado1codigo|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.cie10asociado }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cie10asociado1descripcion|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.diagnosticoasoiado }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cie10codigoprincipal|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.cie10 }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cie10principaldescripcion|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.diagnostico }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cuadro_clinico|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.cuadro }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "fecha|date",
+              "date": "={{ $json.body.fecha }}"
+            },
+            {
+              "key": "genero|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.genero }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "hallazgo|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.hallazgo }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Historia_Clinica|number",
+              "numberValue": "={{ $json.body.hc }}"
+            },
+            {
+              "key": "hora|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.hora }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Nombres|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.Nombres }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "observacion|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "=nnn {{ $json.body.resumen }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "resumen_evolucion|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.cuadro }} RESUMEN {{ $json.body.resumen }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Tipo_Ingreso|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.tipo_ingreso }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Procedimiento|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.Procedimiento }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        -224
+      ],
+      "id": "02c23ee8-ae7f-48b8-9b15-17128aaa3694",
+      "name": "Insertar Historia Clinica",
+      "credentials": {
+        "notionApi": {
+          "id": "4MN6u9xUZ3gSIpEp",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "645feb6b-4b80-41c7-9924-e5024190bd0b",
+          "mode": "list",
+          "cachedResultName": "SegurosAPI",
+          "cachedResultUrl": "https://www.notion.so/645feb6b4b8041c79924e5024190bd0b"
+        },
+        "title": "={{ $json.body.numero_poliza }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Apellidos|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.Apellidos }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "aseguradora|select",
+              "selectValue": "={{ $json.body.aseguradora }}"
+            },
+            {
+              "key": "cedula|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.cedula }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "cobertura_anestesia|number",
+              "numberValue": "={{ $json.body.cobertura_anestesia }}"
+            },
+            {
+              "key": "cobertura_honorarios|number",
+              "numberValue": "={{ $json.body.cobertura_honorarios }}"
+            },
+            {
+              "key": "cobertura_quirurgica|number",
+              "numberValue": "={{ $json.body.cobertura_quirurgica }}"
+            },
+            {
+              "key": "observaciones|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.observaciones }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "plan|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ $json.body.plan }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "copago|number",
+              "numberValue": "={{ $json.body.copago }}"
+            },
+            {
+              "key": "deducible|number",
+              "numberValue": "={{ $json.body.deducible }}"
+            },
+            {
+              "key": "HistoriaClinica|number",
+              "numberValue": "={{ $json.body.hc }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        -320,
+        224
+      ],
+      "id": "0f94fdc8-1d2d-4d09-8013-c6b78ae128ec",
+      "name": "Insertar Documento Aseguradora",
+      "credentials": {
+        "notionApi": {
+          "id": "4MN6u9xUZ3gSIpEp",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "property_cedula",
+              "field2": "property_cedula"
+            },
+            {
+              "field1": "property_historia_clinica",
+              "field2": "property_historia_clinica"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -48,
+        32
+      ],
+      "id": "d5592b6e-2dde-4c89-a929-f9a674721d90",
+      "name": "Join Registros"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "365cdfda-503d-8004-afad-d8f7f2dd8f9c",
+          "mode": "list",
+          "cachedResultName": "Tarifario",
+          "cachedResultUrl": "https://www.notion.so/365cdfda503d8004afadd8f7f2dd8f9c"
+        },
+        "returnAll": true,
+        "simple": false,
+        "filterType": "json",
+        "filterJson": "={   \"property\": \"descripcion\",   \n\"rich_text\": {     \"contains\": \"{{ $json.property_procedimiento.substring(0, 8) }}\"   } }\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        -288
+      ],
+      "id": "29a63b05-af0b-439e-a23e-d007b46951f3",
+      "name": "Obtener Procedimiento",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "4MN6u9xUZ3gSIpEp",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "366cdfda-503d-80cb-9e0d-f58d8cd3c3a9",
+          "mode": "list",
+          "cachedResultName": "Honorarios",
+          "cachedResultUrl": "https://www.notion.so/366cdfda503d80cb9e0df58d8cd3c3a9"
+        },
+        "returnAll": true,
+        "simple": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        -96
+      ],
+      "id": "2f13d87c-244e-47d0-a91a-f4b589edcab4",
+      "name": "Obtener Honorarios",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "4MN6u9xUZ3gSIpEp",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Obtener los datos usando la sintaxis moderna de n8n $()\nconst procedimientos = $('Obtener Procedimiento').all();\nconst honorarios = $('Obtener Honorarios').all();\n\n// Función auxiliar para normalizar los textos y evitar fallos por espacios o puntos\nconst limpiarTexto = (texto) => {\n  if (!texto) return \"\";\n  return texto\n    .trim()                     // Quita espacios al inicio y al final\n    .toUpperCase()              // Todo a mayúsculas para evitar Case-Sensitivity\n    .replace(/\\.+$/, '')        // Elimina puntos al final del texto (ej: \". \" o \".\")\n    .trim();                    // Limpieza final por si acaso\n};\n\n// 2. Mapear y agrupar los honorarios por su descripción normalizada\nconst gruposPorOperacion = {};\n\nhonorarios.forEach(item => {\n  const props = item.json.properties;\n  \n  // Extraemos y limpiamos la descripción\n  const descripcionRaw = props?.['descripcion']?.rich_text?.[0]?.plain_text || \"\";\n  const descripcionClave = limpiarTexto(descripcionRaw);\n  const valor = props?.['valor']?.number || 0;\n\n  // Solo procesamos si hay un valor válido y una descripción\n  if (valor > 0 && descripcionClave) {\n    if (!gruposPorOperacion[descripcionClave]) {\n      gruposPorOperacion[descripcionClave] = {\n        valores: [],\n        suma: 0\n      };\n    }\n    gruposPorOperacion[descripcionClave].valores.push(valor);\n    gruposPorOperacion[descripcionClave].suma += valor;\n  }\n});\n\n// 3. Procesar cada procedimiento del tarifario y cruzarlo con el análisis\nconst analisisConsolidado = procedimientos.map(proc => {\n  const pProps = proc.json.properties;\n  \n  // Datos base del procedimiento actual\n  const codigo = pProps?.['codigo']?.rich_text?.[0]?.plain_text || \"Sin Código\";\n  const operacionOriginal = pProps?.['descripcion']?.rich_text?.[0]?.plain_text || \"Sin Descripción\";\n  const identificador = pProps?.['Nombre']?.title?.[0]?.plain_text || \"Sin ID\";\n  const valorBase = pProps?.['valor']?.number || 0;\n\n  // Normalizamos la descripción del procedimiento para buscar el match\n  const operacionClaveBuscar = limpiarTexto(operacionOriginal);\n\n  // Buscar si tenemos honorarios históricos usando la clave limpia\n  const datosHistoricos = gruposPorOperacion[operacionClaveBuscar];\n\n  let promedio = 0;\n  let moda = 0;\n  let totalCasos = 0;\n\n  if (datosHistoricos && datosHistoricos.valores.length > 0) {\n    const listaValores = datosHistoricos.valores;\n    totalCasos = listaValores.length;\n\n    // A. Calcular Promedio\n    promedio = Number((datosHistoricos.suma / totalCasos).toFixed(2));\n\n    // B. Calcular Moda\n    const frecuencias = {};\n    let maxContador = 0;\n    \n    listaValores.forEach(v => {\n      frecuencias[v] = (frecuencias[v] || 0) + 1;\n      if (frecuencias[v] > maxContador) {\n        maxContador = frecuencias[v];\n        moda = v;\n      }\n    });\n  }\n\n  // 4. Retornar el formato estructurado para n8n\n  return {\n    json: {\n      codigo: codigo,\n      operacion: operacionOriginal, // Mantenemos el texto original estético para Notion\n      identificadorNotion: identificador,\n      valorBaseTarifario: valorBase,\n      analisis: {\n        promedioEstimado: promedio,\n        honorarioMasFrecuente: moda,\n        totalRegistrosEvaluados: totalCasos\n      },\n      fechaAnalisis: new Date().toISOString().split('T')[0]\n    }\n  };\n});\n\nreturn analisisConsolidado;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        -192
+      ],
+      "id": "d3c46216-bf33-4135-8ed0-e732f397b798",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        496,
+        -192
+      ],
+      "id": "be0661a2-b975-4c73-9d7e-b1b33807c65c",
+      "name": "Merge",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.myNewField = 1;\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        144
+      ],
+      "id": "c2236e29-afaf-4a73-9ec2-3c663a78e20d",
+      "name": "Datos de la Aseguradora"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Insertar Historia Clinica",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Insertar Documento Aseguradora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insertar Historia Clinica": {
+      "main": [
+        [
+          {
+            "node": "Join Registros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insertar Documento Aseguradora": {
+      "main": [
+        [
+          {
+            "node": "Join Registros",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Join Registros": {
+      "main": [
+        [
+          {
+            "node": "Obtener Procedimiento",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Obtener Honorarios",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Datos de la Aseguradora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Procedimiento": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Honorarios": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8ae68b79-4001-4f83-bfe1-60f7797794b5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "20006904673c88129a6764c7a5821881cc5fefe53105ab59149053d8af33fbbf"
+  },
+  "id": "KEDGc1JQWlOzAuiw",
+  "tags": []
+}
